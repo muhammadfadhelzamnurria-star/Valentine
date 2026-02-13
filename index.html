@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine ❤️</title>
+
+<!-- Font Noto Serif -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg,#6a11cb,#ff758c);
+    font-family: 'Noto Serif', serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Container */
+.container {
+    padding: 60px 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* Judul soft gradient */
+h1 {
+    font-size: 42px;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg,#fff0f6,#ffe5ec,#ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* Foto fade in */
+img {
+    width: 240px;
+    border-radius: 25px;
+    margin: 25px 0;
+    box-shadow: 0 0 30px rgba(255,255,255,0.35);
+    opacity: 0;
+    animation: fadePhoto 2s ease forwards;
+}
+
+@keyframes fadePhoto {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Teks LDR aesthetic */
+#text {
+    font-size: 21px;
+    line-height: 2;
+    white-space: pre-line;
+    min-height: 260px;
+    color: #fff5fa;
+    text-shadow: 0 0 8px rgba(255,255,255,0.2);
+}
+
+/* Tombol */
+button {
+    margin-top: 35px;
+    padding: 14px 32px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#ffffff,#ffe5ec);
+    color: #6a11cb;
+    cursor: pointer;
+    display: none;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+/* Falling hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Valentine cantik ❤️</h1>
+
+<img src="kita.jpg" alt="Foto Kita">
+
+<div id="text"></div>
+
+<button onclick="akhir()">Peluk Virtual 🤍</button>
+
+</div>
+
+<!-- Musik -->
+<audio id="musik" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `Mungkin aku gak seromantis laki laki lain di luar sana,
+namun aku akan selalu mengusahakan yang terbaik untukmu.
+
+Terimakasih telah menjadi wanitaku,
+dan telah bertahan sejauh ini bersamaku.
+
+Walaupun kita LDR, kita tetap nyata,
+hanya terpisah oleh jarak, bukan rasa.
+
+Harapanku kedepannya,
+aku ingin terus jatuh cinta padamu,
+berulang kali,
+setiap hari,
+hingga akhirnya aku bisa menikahimu
+dan hidup bersamamu sampai akhir.
+
+I Love You wanita ku tersayang 💖`;
+
+let i = 0;
+function ketik() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(ketik, 75); // lebih lambat & romantis
+    } else {
+        document.querySelector("button").style.display = "inline-block";
+    }
+}
+ketik();
+
+function akhir(){
+    document.getElementById("text").innerHTML =
+    "Aku akan selalu memilihmu, hari ini dan selamanya ❤️";
+}
+
+/* Musik mulai saat pertama klik */
+document.addEventListener("click", function() {
+    document.getElementById("musik").play();
+}, { once: true });
+
+/* Hati jatuh */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},9000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
